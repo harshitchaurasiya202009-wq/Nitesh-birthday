@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nitesh ✦</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  overflow:hidden;
+  font-family:Georgia, "Times New Roman", serif;
+  color:white;
+  background:
+    radial-gradient(circle at 50% 40%, #202040 0%, #0b0b18 45%, #030308 100%);
+}
+
+.stars{
+  position:fixed;
+  inset:0;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, white, transparent),
+    radial-gradient(1px 1px at 30% 70%, white, transparent),
+    radial-gradient(2px 2px at 70% 25%, white, transparent),
+    radial-gradient(1px 1px at 85% 65%, white, transparent),
+    radial-gradient(2px 2px at 55% 85%, white, transparent),
+    radial-gradient(1px 1px at 20% 45%, white, transparent),
+    radial-gradient(1px 1px at 92% 15%, white, transparent);
+  background-size:300px 300px;
+  animation: drift 18s linear infinite;
+  opacity:.65;
+}
+
+@keyframes drift{
+  from{transform:translateY(0)}
+  to{transform:translateY(-300px)}
+}
+
+.container{
+  position:relative;
+  z-index:2;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+}
+
+.card{
+  width:min(92vw,520px);
+  padding:45px 25px;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:30px;
+  background:rgba(255,255,255,.055);
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 60px rgba(150,120,255,.18);
+}
+
+.date{
+  letter-spacing:7px;
+  font-size:13px;
+  opacity:.65;
+  margin-bottom:25px;
+}
+
+.small{
+  font-size:14px;
+  letter-spacing:4px;
+  opacity:.7;
+  margin-bottom:15px;
+}
+
+h1{
+  font-size:clamp(38px,12vw,72px);
+  letter-spacing:6px;
+  line-height:1;
+  text-shadow:0 0 25px rgba(255,255,255,.4);
+}
+
+.name{
+  margin-top:15px;
+  font-size:clamp(32px,10vw,58px);
+  letter-spacing:8px;
+  background:linear-gradient(90deg,#fff,#c9c5ff,#fff);
+  -webkit-background-clip:text;
+  color:transparent;
+  text-shadow:0 0 35px rgba(180,160,255,.3);
+}
+
+.message{
+  margin:25px auto;
+  max-width:400px;
+  line-height:1.7;
+  font-size:15px;
+  opacity:.75;
+}
+
+button{
+  margin-top:15px;
+  padding:15px 28px;
+  border:none;
+  border-radius:50px;
+  color:white;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.25);
+  font-size:14px;
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  background:rgba(255,255,255,.18);
+  box-shadow:0 0 30px rgba(190,170,255,.3);
+}
+
+#celebration{
+  display:none;
+  animation:appear 1.2s ease;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.cake{
+  font-size:70px;
+  margin:15px 0;
+  animation:float 2s ease-in-out infinite;
+}
+
+@keyframes float{
+  50%{transform:translateY(-8px)}
+}
+
+.final{
+  margin-top:22px;
+  font-size:13px;
+  letter-spacing:3px;
+  opacity:.55;
+}
+
+.confetti{
+  position:fixed;
+  top:-20px;
+  width:7px;
+  height:12px;
+  z-index:10;
+  animation:fall 3.5s linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+  <div class="card">
+
+    <div class="date">08 · 08 · YOUR DAY</div>
+
+    <div id="intro">
+      <div class="small">A LITTLE SOMETHING FOR</div>
+
+      <h1>HAPPY<br>BIRTHDAY</h1>
+
+      <div class="name">NITESH</div>
+
+      <p class="message">
+        Some people deserve more than just a normal birthday wish.
+        So here's a tiny universe made just for you. ✦
+      </p>
+
+      <button onclick="celebrate()">
+        ✦ TAP TO CELEBRATE ✦
+      </button>
+    </div>
+
+    <div id="celebration">
+
+      <div class="small">THE DAY IS YOURS</div>
+
+      <h1>HAPPY<br>BIRTHDAY</h1>
+
+      <div class="name">NITESH</div>
+
+      <div class="cake">🎂</div>
+
+      <p class="message">
+        May this new chapter bring you countless
+        reasons to smile, memories worth keeping,
+        and moments you'll never forget.
+        <br><br>
+        <b>Keep shining. Keep being you. ✦</b>
+      </p>
+
+      <div class="final">YOUR ERA STARTS NOW 🪐</div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+function celebrate(){
+
+  document.getElementById("intro").style.display="none";
+  document.getElementById("celebration").style.display="block";
+
+  for(let i=0;i<100;i++){
+
+    let piece=document.createElement("div");
+    piece.className="confetti";
+
+    piece.style.left=Math.random()*100+"vw";
+    piece.style.animationDelay=Math.random()*1.5+"s";
+    piece.style.transform="rotate("+Math.random()*360+"deg)";
+
+    let size=4+Math.random()*6;
+    piece.style.width=size+"px";
+    piece.style.height=size*1.7+"px";
+
+    document.body.appendChild(piece);
+
+    setTimeout(()=>{
+      piece.remove();
+    },5000);
+  }
+}
+</script>
+
+</body>
+</html>
